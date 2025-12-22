@@ -31,7 +31,10 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Technical Precision**: Does the plan ensure all technical commands and code snippets are accurate and follow best practices?
+- [ ] **Immersion**: Does the design align with the "Dark Robotics" aesthetic and UI/UX standards?
+- [ ] **Educational Flow**: Does the feature support a clear learning path from theory to practice?
+- [ ] **Spec-Driven**: Is the plan derived from a clear, approved specification document?
 
 ## Project Structure
 
