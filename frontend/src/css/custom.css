@@ -1,0 +1,264 @@
+/**
+ * Any CSS you add here will be applied to all pages of your Docusaurus site.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Rajdhani:wght@400;600;700&display=swap');
+
+/* Define CSS Variables for theming */
+:root {
+  --ifm-color-primary: #00f2ff; /* Electric Neon Blue */
+  --ifm-color-primary-dark: #00c7d4;
+  --ifm-color-primary-darker: #00aeb9;
+  --ifm-color-primary-darkest: #00939d;
+  --ifm-color-primary-light: #1af7ff;
+  --ifm-color-primary-lighter: #33faff;
+  --ifm-color-primary-lightest: #4dffff;
+
+  --ifm-background-color: #030712; /* Deep Dark/Obsidian Background */
+  --ifm-text-color: #e0e0e0;
+  --ifm-font-family-base: 'Inter', sans-serif;
+  --ifm-font-family-monospace: 'Fira Code', 'SF Mono', monospace; /* Consider adding Fira Code if needed */
+  --ifm-font-family-title: 'Rajdhani', sans-serif; /* For titles and uppercase text */
+
+  /* Custom glow effect */
+  --neon-glow-light: 0 0 5px var(--ifm-color-primary),
+                      0 0 10px var(--ifm-color-primary);
+  --neon-glow-medium: 0 0 8px var(--ifm-color-primary),
+                       0 0 15px var(--ifm-color-primary),
+                       0 0 25px var(--ifm-color-primary);
+  --neon-glow-heavy: 0 0 10px var(--ifm-color-primary),
+                      0 0 20px var(--ifm-color-primary),
+                      0 0 30px var(--ifm-color-primary),
+                      0 0 40px var(--ifm-color-primary);
+}
+
+html[data-theme='dark'] {
+  --ifm-background-color: #030712;
+  --ifm-color-emphasis-100: #0a111f; /* Lighter dark for cards/sections */
+  --ifm-color-emphasis-200: #1a2333;
+  --ifm-color-emphasis-300: #2a3547;
+  /* Adjust other dark theme variables as needed */
+}
+
+body {
+  background-color: var(--ifm-background-color);
+  color: var(--ifm-text-color);
+  font-family: var(--ifm-font-family-base);
+  overflow-x: hidden; /* Prevent horizontal scroll from glowing elements */
+}
+
+/* General Link Styling */
+a {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--ifm-color-primary-light);
+  text-shadow: var(--neon-glow-light);
+  text-decoration: none;
+}
+
+/* Navbar Styling - Glassmorphism */
+.navbar {
+  background-color: rgba(3, 7, 18, 0.5); /* Semi-transparent deep dark */
+  backdrop-filter: blur(15px); /* Glassmorphism blur */
+  -webkit-backdrop-filter: blur(15px); /* Safari support */
+  border-bottom: 1px solid rgba(0, 242, 255, 0.3); /* Subtle neon border */
+  box-shadow: 0 4px 30px rgba(0, 242, 255, 0.1); /* Subtle glow shadow */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar__brand,
+.navbar__item {
+  color: var(--ifm-text-color);
+  font-family: var(--ifm-font-family-title);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.navbar__brand:hover,
+.navbar__item:hover,
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+  text-shadow: var(--neon-glow-light);
+}
+
+/* Hero Section Specifics */
+.hero-section {
+  background: radial-gradient(circle at center,
+              rgba(0, 242, 255, 0.1) 0%,
+              rgba(0, 242, 255, 0.05) 20%,
+              transparent 70%),
+              var(--ifm-background-color);
+  padding: 8rem 0;
+  color: var(--ifm-text-color);
+  text-align: center;
+  position: relative;
+  overflow: hidden; /* For particles or other absolute elements */
+}
+
+.hero-title {
+  font-family: var(--ifm-font-family-title);
+  color: var(--ifm-color-primary);
+  text-shadow: var(--neon-glow-medium);
+  font-size: 3.5rem; /* Larger title */
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 5rem;
+  }
+}
+
+.hero-subtitle {
+  font-family: var(--ifm-font-family-base);
+  color: var(--ifm-text-color);
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.button--start-learning {
+  background-color: var(--ifm-color-primary);
+  color: var(--ifm-background-color); /* Dark text on neon button */
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-family: var(--ifm-font-family-title);
+  font-weight: 700;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: var(--neon-glow-heavy); /* Heavy glow */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.button--start-learning:hover {
+  background-color: var(--ifm-color-primary-light);
+  color: var(--ifm-background-color);
+  box-shadow: var(--neon-glow-heavy);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Module Cards Styling */
+.module-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr)); /* Single column on small screens */
+  gap: 2rem;
+  padding: 4rem 2rem;
+  background-color: var(--ifm-background-color); /* Ensure consistent background */
+}
+
+@media (min-width: 640px) { /* sm */
+  .module-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) { /* lg */
+  .module-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.module-card {
+  background-color: rgba(3, 7, 18, 0.6); /* Translucent deep dark */
+  backdrop-filter: blur(10px); /* Glassmorphism blur */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  border: 1px solid rgba(0, 242, 255, 0.4); /* Thin glowing neon blue border */
+  border-radius: 12px;
+  padding: 2rem;
+  color: var(--ifm-text-color);
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); /* Initial glow */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.module-card:hover {
+  transform: translateY(-8px); /* Lifts up */
+  box-shadow: var(--neon-glow-medium); /* Glow intensifies */
+  border-color: var(--ifm-color-primary); /* Border brightens */
+}
+
+.module-card-icon {
+  font-size: 3rem; /* Size of the emoji/icon */
+  color: var(--ifm-color-primary);
+  margin-bottom: 1.5rem;
+  text-shadow: var(--neon-glow-light);
+}
+
+.module-card-title {
+  font-family: var(--ifm-font-family-title);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  text-shadow: var(--neon-glow-light);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.module-card-description {
+  font-family: var(--ifm-font-family-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ifm-text-color);
+}
+
+/* General Docusaurus overrides to remove default styling traces */
+.main-wrapper, .docPage, .blogPage {
+  background-color: var(--ifm-background-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ifm-font-family-title);
+  color: var(--ifm-color-primary);
+  text-shadow: var(--neon-glow-light);
+}
+
+.clean-btn {
+  color: var(--ifm-color-primary);
+  background-color: transparent;
+  border: 1px solid var(--ifm-color-primary);
+  box-shadow: none;
+}
+
+.clean-btn:hover {
+  color: var(--ifm-background-color);
+  background-color: var(--ifm-color-primary);
+  box-shadow: var(--neon-glow-heavy);
+}
+
+/* Code blocks */
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background-color: #0a111f; /* A slightly lighter dark for code blocks */
+  border-radius: 8px;
+  border: 1px solid var(--ifm-color-primary-dark);
+}
+
+.docusaurus-highlight-code-line {
+  background-color: rgba(0, 242, 255, 0.1);
+}
+
+/* Hide or restyle default Docusaurus components that don't fit the theme */
+/* .footer {
+  background-color: var(--ifm-background-color);
+  border-top: 1px solid rgba(0, 242, 255, 0.2);
+  box-shadow: 0 -4px 30px rgba(0, 242, 255, 0.05);
+} */

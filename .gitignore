@@ -1,0 +1,13 @@
+# Node.js
+node_modules/
+.docusaurus/
+.npm/
+dist/
+build/
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Project specific
+.gemini/tmp/

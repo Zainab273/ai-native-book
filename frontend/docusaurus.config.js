@@ -1,20 +1,22 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {themes} = require('prism-react-renderer');
+const lightCodeTheme = themes.github;
+const darkCodeTheme = themes.dracula;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Physical AI & Humanoid Robotics Interactive Course Book',
   tagline: 'Bridging the gap between digital theory and physical hardware deployment',
-  url: 'https://physical-ai-robotics.com', // Placeholder URL
-  baseUrl: '/',
+  url: 'https://Zainab273.github.io',
+  baseUrl: '/ai-native-book/',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
+  onBrokenAnchors: 'ignore',
   favicon: 'img/favicon.ico',
-  organizationName: 'PhysicalAIRobotics', // Update organization name
-  projectName: 'physical-ai-book', // Update project name
+  organizationName: 'Zainab273', // Update organization name
+  projectName: 'ai-native-book', // Update project name
 
   presets: [
     [
@@ -25,19 +27,33 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           // Please change this to your repo.
           editUrl:
-            'https://github.com/PhysicalAIRobotics/physical-ai-book/tree/main/', // Update editUrl
+            'https://github.com/Zainab273/ai-native-book/tree/main/frontend/', // Update editUrl
         },
         blog: {
           showReadingTime: true,
           // Please change this to your repo.
           editUrl:
-            'https://github.com/PhysicalAIRobotics/physical-ai-book/tree/main/', // Update editUrl
+            'https://github.com/Zainab273/ai-native-book/tree/main/frontend/', // Update editUrl
         },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
       }),
     ],
+  ],
+
+  plugins: [
+    async function myPlugin(context, options) {
+      return {
+        name: "docusaurus-tailwindcss",
+        configurePostCss(postcssOptions) {
+          // Appends Tailwind CSS and AutoPrefixer.
+          postcssOptions.plugins.push(require("@tailwindcss/postcss"));
+          postcssOptions.plugins.push(require("autoprefixer"));
+          return postcssOptions;
+        },
+      };
+    },
   ],
 
   themeConfig:
@@ -62,8 +78,9 @@ const config = {
             label: 'Tutorial',
           },
           {to: '/blog', label: 'Blog', position: 'left'},
+          {to: '/robotics', label: 'Robotics Landing', position: 'left'},
           {
-            href: 'https://github.com/facebook/docusaurus',
+            href: 'https://github.com/Zainab273/ai-native-book',
             label: 'GitHub',
             position: 'right',
           },
