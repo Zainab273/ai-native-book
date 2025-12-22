@@ -10,7 +10,7 @@ const config = {
   title: 'Physical AI & Humanoid Robotics Interactive Course Book',
   tagline: 'Bridging the gap between digital theory and physical hardware deployment',
   url: 'https://Zainab273.github.io',
-  baseUrl: '/ai-native-book/',
+  baseUrl: process.env.NODE_ENV === 'development' ? '/' : '/ai-native-book/',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   onBrokenAnchors: 'ignore',
