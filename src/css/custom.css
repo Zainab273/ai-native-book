@@ -1,0 +1,37 @@
+/**
+ * Any custom CSS here will be applied to the site.
+ */
+
+:root {
+  --ifm-color-primary: #76B900; /* NVIDIA Green */
+  --ifm-color-primary-dark: #6aad00;
+  --ifm-color-primary-darker: #62a000;
+  --ifm-color-primary-darkest: #599200;
+  --ifm-color-primary-light: #82c400;
+  --ifm-color-primary-lighter: #8ad200;
+  --ifm-color-primary-lightest: #93e000;
+  --ifm-background-color: #111111; /* Deep Gray */
+  --ifm-navbar-background-color: #111111;
+  --ifm-footer-background-color: #111111;
+  --ifm-breadcrumb-color-active: var(--ifm-color-primary);
+  --ifm-font-color-base: #e0e0e0;
+  --ifm-font-color-secondary: #aaaaaa;
+}
+
+/* Custom styles for Dark Robotics theme */
+html[data-theme='dark'] {
+  --ifm-background-color: #111111;
+  --ifm-navbar-background-color: #111111;
+  --ifm-footer-background-color: #111111;
+  --ifm-breadcrumb-color-active: var(--ifm-color-primary);
+  --ifm-font-color-base: #e0e0e0;
+  --ifm-font-color-secondary: #aaaaaa;
+}
+
+.navbar__brand {
+  color: var(--ifm-color-primary);
+}
+
+.docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.1);
+}
